@@ -1,0 +1,20 @@
+backend:
+  name: git-gateway
+  branch: main # 你的仓库分支，一般是main
+
+media_folder: "static/images/uploads" # 上传的媒体文件存放的地方
+public_folder: "/images/uploads"
+
+collections:
+  - name: "moments"
+    label: "生活动态"
+    folder: "content/moments"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "标题", name: "title", widget: "string"}
+      - {label: "发布时间", name: "date", widget: "datetime"}
+      - {label: "动态内容", name: "body", widget: "markdown"}
+      - {label: "图片", name: "images", widget: "list", field: {label: 图片, name: image, widget: image}}
+      - {label: "音频", name: "audio", widget: "file", required: false}
+      - {label: "视频", name: "video", widget: "file", required: false}
